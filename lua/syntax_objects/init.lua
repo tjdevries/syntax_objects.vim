@@ -43,7 +43,7 @@ end
 table.copy = function(array)
   local res = {}
 
-  for i, v in ipairs(array) do
+  for i, v in pairs(array) do
     res[i] = v
   end
 
@@ -146,9 +146,7 @@ plugin.search_group = function(line, column, arg_group, options) -- {{{1
 
       while column ~= end_column and column > 0 do
 
-        if plugin.in_group(group, line, column, options) then
-          column = column + direction
-        else
+        if not plugin.in_group(group, line, column, options) then
           ignore_break = true
           break
         end
